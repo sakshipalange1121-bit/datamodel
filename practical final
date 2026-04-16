@@ -1,0 +1,44 @@
+# Model
+class StudentModel:
+    def __init__(self, name, roll_no):
+        self.name = name
+        self.roll_no = roll_no
+
+    def get_name(self):
+        return self.name
+
+    def get_roll_no(self):
+        return self.roll_no
+
+
+# View
+class StudentView:
+    def display_student(self, name, roll_no):
+        print("\n--- Student Details ---")
+        print("Name     :", name)
+        print("Roll No  :", roll_no)
+
+
+# Controller
+class StudentController:
+    def __init__(self, model, view):
+        self.model = model
+        self.view = view
+
+    def update_view(self):
+        self.view.display_student(
+            self.model.get_name(),
+            self.model.get_roll_no()
+        )
+
+
+# Main Program (User Input)
+if __name__ == "__main__":
+    name = input("Enter student name: ")
+    roll_no = input("Enter roll number: ")
+
+    model = StudentModel(name, roll_no)
+    view = StudentView()
+    controller = StudentController(model, view)
+
+    controller.update_view()
